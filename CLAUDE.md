@@ -1,3 +1,5 @@
+@AGENTS.md
+
 ## Design rules (read before any design or UI task)
 
 Product: Spendly, an expense tracker for students in India. Money in ₹, Indian
