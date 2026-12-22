@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { ScrollView, SectionList, StyleSheet, Text, View } from "react-native";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
 import AppButton from "../components/AppButton";
 import Banner from "../components/Banner";
 import CategoryTotals from "../components/CategoryTotals";
@@ -9,7 +12,12 @@ import StateMessage from "../components/StateMessage";
 import SummaryCard from "../components/SummaryCard";
 import { size, space, type, useTheme } from "../theme/theme";
 import { monthTitle, toDateText } from "../utils/dates";
-import { categoryKey, expensesInMonth, groupByDay, totalsByCategory } from "../utils/expenses";
+import {
+  categoryKey,
+  expensesInMonth,
+  groupByDay,
+  totalsByCategory,
+} from "../utils/expenses";
 import { formatMoney, sumAmounts } from "../utils/money";
 
 // This month's spending. The screen only shows what it is given.
@@ -70,7 +78,7 @@ export default function HomeScreen({
             <View style={styles.sections}>
               {top}
               <View style={styles.categories}>
-                <Heading>By category</Heading>
+                <Heading>Categories</Heading>
                 <CategoryTotals totals={totalsByCategory(monthExpenses)} />
               </View>
               <Heading>Expenses</Heading>
@@ -78,10 +86,20 @@ export default function HomeScreen({
           }
         />
       ) : (
-        <ScrollView contentContainerStyle={[styles.content, styles.sections, styles.fill, endSpace]}>
+        <ScrollView
+          contentContainerStyle={[
+            styles.content,
+            styles.sections,
+            styles.fill,
+            endSpace,
+          ]}
+        >
           {top}
           <View style={styles.message}>
-            <StateMessage state={isReady ? "empty" : status} onRetry={onRetry} />
+            <StateMessage
+              state={isReady ? "empty" : status}
+              onRetry={onRetry}
+            />
           </View>
         </ScrollView>
       )}
@@ -106,7 +124,10 @@ function Heading({ children }) {
   const colors = useTheme();
 
   return (
-    <Text style={[type.title, { color: colors.text }]} accessibilityRole="header">
+    <Text
+      style={[type.title, { color: colors.text }]}
+      accessibilityRole="header"
+    >
       {children}
     </Text>
   );
@@ -116,7 +137,10 @@ function DayHeading({ day }) {
   const colors = useTheme();
 
   return (
-    <Text style={[styles.day, { color: colors.textMuted }]} accessibilityRole="header">
+    <Text
+      style={[styles.day, { color: colors.textMuted }]}
+      accessibilityRole="header"
+    >
       {day}
     </Text>
   );
