@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AppButton</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7e194e495888945b51b5d0ae2b013b45">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="box-sizing: border-box; font: var(--type-body); color: var(--text); display: flex; width: {{ rootW }}">
+<sc-if value="{{ link }}" hint-placeholder-val="{{ false }}"><a href="{{ href }}" style="display: flex; align-items: center; justify-content: center; gap: var(--space-sm); width: {{ w }}; min-height: {{ h }}; box-sizing: border-box; padding: 0 {{ pad }}; border: var(--size-border) solid {{ bd }}; border-radius: {{ r }}; background: {{ bg }}; color: {{ fg }}; box-shadow: {{ shadow }}; font: var(--type-body-strong); text-decoration: none; cursor: pointer"><sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><dc-import name="Icon" icon="progress" size="sm" hint-size="var(--size-icon-sm),var(--size-icon-sm)"></dc-import></sc-if><sc-if value="{{ showIcon }}" hint-placeholder-val="{{ false }}"><dc-import name="Icon" icon="{{ icon }}" size="sm" hint-size="var(--size-icon-sm),var(--size-icon-sm)"></dc-import></sc-if>{{ label }}</a></sc-if>
+<sc-if value="{{ plain }}" hint-placeholder-val="{{ true }}"><button type="button" disabled="{{ off }}" aria-busy="{{ loading }}" style="display: flex; align-items: center; justify-content: center; gap: var(--space-sm); width: {{ w }}; min-height: {{ h }}; box-sizing: border-box; padding: 0 {{ pad }}; border: var(--size-border) solid {{ bd }}; border-radius: {{ r }}; background: {{ bg }}; color: {{ fg }}; box-shadow: {{ shadow }}; font: var(--type-body-strong); text-decoration: none; cursor: pointer"><sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><dc-import name="Icon" icon="progress" size="sm" hint-size="var(--size-icon-sm),var(--size-icon-sm)"></dc-import></sc-if><sc-if value="{{ showIcon }}" hint-placeholder-val="{{ false }}"><dc-import name="Icon" icon="{{ icon }}" size="sm" hint-size="var(--size-icon-sm),var(--size-icon-sm)"></dc-import></sc-if>{{ label }}</button></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"label": {"editor": "text", "default": "Add expense"}, "variant": {"editor": "enum", "options": ["primary", "secondary", "card"], "default": "primary"}, "floating": {"editor": "boolean", "default": false}, "state": {"editor": "enum", "options": ["default", "pressed", "disabled", "loading"], "default": "default"}, "$preview": {"width": 358, "height": 52}}'>
+class Component extends DCLogic {
+renderVals() {
+const p = this.props, variant = p.variant ?? 'primary', state = p.disabled ? 'disabled' : (p.state ?? 'default');
+const pressed = state === 'pressed', loading = state === 'loading', off = state === 'disabled' || loading;
+let bg, bd, fg, shadow = 'none';
+if (variant === 'secondary') { bg = pressed ? 'var(--surface)' : 'transparent'; bd = 'var(--border)'; fg = 'var(--text)'; }
+else if (variant === 'card') { bg = pressed ? 'var(--cardTrack)' : 'transparent'; bd = 'var(--onCard)'; fg = 'var(--onCard)'; }
+else { bg = pressed ? 'var(--primaryPressed)' : 'var(--primary)'; bd = bg; fg = 'var(--onPrimary)'; shadow = pressed ? 'none' : 'var(--shadowSm)'; }
+if (state === 'disabled') { bg = variant === 'card' ? 'transparent' : 'var(--disabled)'; bd = variant === 'card' ? 'var(--onCard)' : 'var(--disabled)'; fg = variant === 'card' ? 'var(--onCard)' : 'var(--onDisabled)'; shadow = 'none'; }
+const card = variant === 'card', fl = !!p.floating, link = !!p.href && !off;
+if (fl && state !== 'disabled') shadow = 'var(--shadowMd)';
+return { label: p.label ?? 'Add expense', icon: p.icon, showIcon: !!p.icon && !loading, loading, off, href: p.href, link, plain: !link,
+  bg, bd, fg, shadow, w: card || fl ? 'auto' : '100%', rootW: card || fl ? 'auto' : '100%', h: card ? 'var(--size-touch-min)' : 'var(--size-control)', r: card || fl ? 'var(--radius-full)' : 'var(--radius-md)', pad: fl ? 'var(--space-lg)' : 'var(--space-md)' };
+}
+}
+</script>
+</body>
+</html>

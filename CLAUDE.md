@@ -16,6 +16,26 @@ Design: "Spendly app design" artifact (20 screens, light and dark, 11 components
 - Reuse the existing components before making a new one.
 - Add no features that are not in the plan. Ask first.
 
+(keep your existing "Design rules" and "How to explain your work to me" sections)
+
+## Development rules (read before writing any code)
+
+- Version 1 is JavaScript, one Home screen, and forms in React Native's Modal.
+  Do not add Expo Router or TypeScript yet, even though AGENTS.md mentions them.
+- Folders: src/theme, src/components, src/screens, src/sandbox, src/utils,
+  src/constants.
+- Order of work: tokens, then component, then sandbox, then screen.
+- Every component has an entry in src/sandbox/stories.js showing all its states.
+  No entry means the component is not finished.
+- Screens are built only from src/components. If a piece is missing, stop and
+  say so. Never draw a one-off copy inside a screen.
+- The approved design is in docs/design. Start with its README.md. Pictures show
+  how it looks. The .dc.html files show the exact token names and states.
+  They are for reading only: never import them or copy their HTML into the app.
+- If a picture and a .dc.html file disagree, stop and ask me.
+- src/theme/theme.js is the only place where colours and sizes are raw values.
+- One small step at a time. After each step the app must still open.
+
 ## How to explain your work to me
 
 - I am learning. Explain each decision in simple words, without jargon.

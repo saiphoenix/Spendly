@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CategoryTotals</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7e194e495888945b51b5d0ae2b013b45">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="box-sizing: border-box; font: var(--type-body); color: var(--text); width: 100%; padding: var(--space-md); border-radius: var(--radius-lg); background: var(--raised); box-shadow: var(--shadowSm)">
+<sc-if value="{{ grid }}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-smd)">
+<sc-for list="{{ items }}" as="item" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: var(--space-smd); min-width: 0"><span style="flex: none; display: flex; align-items: center; justify-content: center; width: var(--size-icon-lg); height: var(--size-icon-lg); border-radius: var(--radius-full); background: {{ item.bg }}; color: {{ item.fg }}"><dc-import name="Icon" icon="{{ item.icon }}" size="sm" hint-size="var(--size-icon-sm),var(--size-icon-sm)"></dc-import></span>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font: var(--type-caption); color: var(--textMuted)">{{ item.name }}</span><span style="font: var(--type-body-strong); font-variant-numeric: var(--digits)">{{ item.total }}</span></div>
+</div>
+</sc-for>
+</div></sc-if>
+<sc-if value="{{ bars }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: var(--space-smd)">
+<sc-for list="{{ items }}" as="item" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: var(--space-smd); min-width: 0"><span style="flex: none; display: flex; align-items: center; justify-content: center; width: var(--size-icon-lg); height: var(--size-icon-lg); border-radius: var(--radius-full); background: {{ item.bg }}; color: {{ item.fg }}"><dc-import name="Icon" icon="{{ item.icon }}" size="sm" hint-size="var(--size-icon-sm),var(--size-icon-sm)"></dc-import></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-xs)">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-sm)"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ item.name }}</span><span style="flex: none; font: var(--type-body-strong); font-variant-numeric: var(--digits)">{{ item.total }}</span></div>
+<div role="img" aria-label="{{ item.name }}: {{ item.share }} of this month" style="height: var(--size-progress); border-radius: var(--radius-full); background: var(--surface); overflow: hidden"><div style="height: 100%; width: {{ item.share }}; border-radius: var(--radius-full); background: {{ item.fg }}"></div></div>
+</div>
+</div>
+</sc-for>
+</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"items": {"editor": null}, "layout": {"editor": "enum", "options": ["grid", "bars"], "default": "grid"}, "$preview": {"width": 358, "height": 200}}'>
+class Component extends DCLogic {
+renderVals() {
+const cats = {"food": ["Food", "restaurant-outline"], "travel": ["Travel", "bus-outline"], "rent": ["Rent/Hostel", "bed-outline"], "bills": ["Recharge & Bills", "phone-portrait-outline"], "study": ["Study", "book-outline"], "fun": ["Fun", "game-controller-outline"], "other": ["Other", "ellipsis-horizontal"]}, bars = (this.props.layout ?? 'grid') === 'bars';
+const raw = this.props.items ?? [{"category":"rent","total":"₹3,000"},{"category":"food","total":"₹1,200"},{"category":"travel","total":"₹450"},{"category":"bills","total":"₹399"},{"category":"study","total":"₹350"},{"category":"fun","total":"₹301"}];
+const num = (t) => Number(String(t).replace(/[^0-9.]/g, '')) || 0, sum = raw.reduce((a, it) => a + num(it.total), 0) || 1;
+const items = raw.slice().sort((a, b) => num(b.total) - num(a.total)).map((it) => { const k = cats[it.category] ? it.category : 'other';
+  return { name: cats[k][0], icon: cats[k][1], total: it.total, share: Math.round(num(it.total) / sum * 100) + '%', bg: 'var(--cat-' + k + '-surface)', fg: 'var(--cat-' + k + '-text)' }; });
+return { items, bars, grid: !bars };
+}
+}
+</script>
+</body>
+</html>

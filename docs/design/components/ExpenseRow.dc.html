@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ExpenseRow</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7e194e495888945b51b5d0ae2b013b45">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="box-sizing: border-box; font: var(--type-body); color: var(--text); width: 100%; display: flex; align-items: center; gap: var(--space-smd); padding: var(--space-smd) 0; border-bottom: var(--size-border) solid var(--divider)">
+<span style="flex: none; display: flex; align-items: center; justify-content: center; width: var(--size-icon-lg); height: var(--size-icon-lg); border-radius: var(--radius-full); background: {{ bg }}; color: {{ fg }}"><dc-import name="Icon" icon="{{ icon }}" size="sm" hint-size="var(--size-icon-sm),var(--size-icon-sm)"></dc-import></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ title }}</span>
+<sc-if value="{{ details }}" hint-placeholder-val="{{ true }}"><span style="font: var(--type-caption); color: var(--textMuted)">{{ details }}</span></sc-if>
+</div>
+<span style="flex: none; margin-left: auto; text-align: right; font: var(--type-body-strong); font-variant-numeric: var(--digits)">{{ amount }}</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"title": {"editor": "text", "default": "Lunch at canteen"}, "details": {"editor": "text", "default": "Today, Food"}, "amount": {"editor": "text", "default": "₹120"}, "category": {"editor": "enum", "options": ["food", "travel", "rent", "bills", "study", "fun", "other"], "default": "food"}, "$preview": {"width": 358, "height": 68}}'>
+class Component extends DCLogic {
+renderVals() {
+const p = this.props, icons = {"food": "restaurant-outline", "travel": "bus-outline", "rent": "bed-outline", "bills": "phone-portrait-outline", "study": "book-outline", "fun": "game-controller-outline", "other": "ellipsis-horizontal"}, k = icons[p.category] ? p.category : (p.category === undefined ? 'food' : 'other');
+return { title: p.title ?? 'Lunch at canteen', details: p.details ?? 'Today, Food', amount: p.amount ?? '₹120', icon: icons[k], bg: 'var(--cat-' + k + '-surface)', fg: 'var(--cat-' + k + '-text)' };
+}
+}
+</script>
+</body>
+</html>

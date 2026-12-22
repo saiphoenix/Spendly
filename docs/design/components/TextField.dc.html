@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TextField</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7e194e495888945b51b5d0ae2b013b45">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="box-sizing: border-box; font: var(--type-body); color: var(--text); width: 100%; display: flex; flex-direction: column; gap: var(--space-sm)">
+<label style="display: flex; flex-direction: column; gap: var(--space-sm); font: var(--type-label); color: {{ labelColor }}"><span>{{ label }}</span>
+<span style="display: flex; align-items: center; gap: var(--space-sm); height: var(--size-control); box-sizing: border-box; padding: 0 var(--space-md); border: var(--size-border) solid {{ bd }}; border-radius: var(--radius-md); background: {{ bg }}; box-shadow: {{ ring }}; color: var(--textMuted)"><sc-if value="{{ icon }}" hint-placeholder-val="{{ false }}"><dc-import name="Icon" icon="{{ icon }}" size="sm" hint-size="var(--size-icon-sm),var(--size-icon-sm)"></dc-import></sc-if><input type="text" inputmode="{{ mode }}" value="{{ text }}" placeholder="{{ placeholder }}" disabled="{{ off }}" onChange="{{ change }}" style="flex: 1; min-width: 0; height: 100%; box-sizing: border-box; padding: 0; border: 0; outline: none; background: transparent; color: {{ fg }}; font: {{ font }}; font-variant-numeric: var(--digits)"></span></label>
+<sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><span role="alert" style="display: flex; align-items: center; gap: var(--space-xs); font: var(--type-caption); color: var(--danger)"><dc-import name="Icon" icon="alert-circle-outline" size="sm" hint-size="var(--size-icon-sm),var(--size-icon-sm)"></dc-import>{{ error }}</span></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"label": {"editor": "text", "default": "Note (optional)"}, "error": {"editor": "text", "default": ""}, "large": {"editor": "boolean", "default": false}, "display": {"editor": "boolean", "default": false}, "state": {"editor": "enum", "options": ["default", "focused", "disabled"], "default": "default"}, "$preview": {"width": 358, "height": 80}}'>
+class Component extends DCLogic {
+state = {};
+renderVals() {
+const p = this.props, st = p.state ?? 'default', off = st === 'disabled', err = !!p.error;
+return { label: p.label ?? 'Note (optional)', icon: p.label ? p.icon : 'create-outline', text: this.state.text ?? p.value ?? '', placeholder: p.placeholder ?? 'What was it for?', mode: p.mode ?? 'text', error: p.error, off,
+  font: p.display ? 'var(--type-display)' : p.large ? 'var(--type-title)' : 'var(--type-body)',
+  bd: err ? 'var(--danger)' : st === 'focused' ? 'var(--primary)' : off ? 'var(--disabled)' : 'var(--border)',
+  ring: st === 'focused' && !err ? '0 0 0 var(--size-border) var(--primary)' : 'none',
+  bg: off ? 'var(--disabled)' : 'var(--raised)', fg: off ? 'var(--onDisabled)' : 'var(--text)', labelColor: off ? 'var(--onDisabled)' : 'var(--text)',
+  change: (e) => this.setState({ text: e.target.value }) };
+}
+}
+</script>
+</body>
+</html>

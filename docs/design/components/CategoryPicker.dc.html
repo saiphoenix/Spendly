@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CategoryPicker</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7e194e495888945b51b5d0ae2b013b45">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="box-sizing: border-box; font: var(--type-body); color: var(--text); width: 100%; display: flex; flex-direction: column; gap: var(--space-sm)">
+<span style="font: var(--type-label)">Category</span>
+<div role="radiogroup" aria-label="Category" style="display: flex; flex-wrap: wrap; gap: var(--space-sm)">
+<sc-for list="{{ items }}" as="item" hint-placeholder-count="7">
+<button type="button" role="radio" aria-checked="{{ item.on }}" onClick="{{ item.pick }}" style="display: flex; align-items: center; gap: var(--space-xs); min-height: var(--size-touch-min); box-sizing: border-box; padding: 0 var(--space-smd); border: var(--size-border) solid {{ item.bd }}; border-radius: var(--radius-full); background: {{ item.bg }}; color: {{ item.fg }}; font: var(--type-label); cursor: pointer"><span style="display: flex; color: {{ item.ic }}"><dc-import name="Icon" icon="{{ item.icon }}" size="sm" hint-size="var(--size-icon-sm),var(--size-icon-sm)"></dc-import></span>{{ item.name }}<sc-if value="{{ item.on }}" hint-placeholder-val="{{ false }}"><dc-import name="Icon" icon="checkmark" size="sm" hint-size="var(--size-icon-sm),var(--size-icon-sm)"></dc-import></sc-if></button>
+</sc-for>
+</div>
+<sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><span role="alert" style="display: flex; align-items: center; gap: var(--space-xs); font: var(--type-caption); color: var(--danger)"><dc-import name="Icon" icon="alert-circle-outline" size="sm" hint-size="var(--size-icon-sm),var(--size-icon-sm)"></dc-import>{{ error }}</span></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"selected": {"editor": "enum", "options": ["", "Food", "Travel", "Rent/Hostel", "Recharge &amp; Bills", "Study", "Fun", "Other"], "default": ""}, "error": {"editor": "text", "default": ""}, "$preview": {"width": 358, "height": 176}}'>
+class Component extends DCLogic {
+state = {};
+renderVals() {
+const picked = this.state.picked ?? this.props.selected ?? '', error = this.state.picked ? '' : this.props.error, pressed = this.props.pressed;
+return { error, items: [["food", "Food", "restaurant-outline"], ["travel", "Travel", "bus-outline"], ["rent", "Rent/Hostel", "bed-outline"], ["bills", "Recharge & Bills", "phone-portrait-outline"], ["study", "Study", "book-outline"], ["fun", "Fun", "game-controller-outline"], ["other", "Other", "ellipsis-horizontal"]].map(([key, name, icon]) => { const on = name === picked, cat = 'var(--cat-' + key + '-text)';
+  return { name, icon, on, ic: cat,
+    bg: on ? 'var(--cat-' + key + '-surface)' : name === pressed ? 'var(--surface)' : 'var(--raised)',
+    fg: on ? cat : 'var(--text)', bd: on ? cat : error ? 'var(--danger)' : 'var(--border)',
+    pick: () => this.setState({ picked: name }) }; }) };
+}
+}
+</script>
+</body>
+</html>

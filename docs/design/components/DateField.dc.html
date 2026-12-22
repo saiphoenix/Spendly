@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DateField</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7e194e495888945b51b5d0ae2b013b45">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="box-sizing: border-box; font: var(--type-body); color: var(--text); width: 100%; display: flex; flex-direction: column; gap: var(--space-sm)">
+<span style="font: var(--type-label); color: {{ labelColor }}">Date</span>
+<button type="button" aria-label="Date: {{ value }}. Change date" disabled="{{ off }}" style="display: flex; align-items: center; gap: var(--space-sm); width: 100%; min-height: var(--size-control); box-sizing: border-box; padding: 0 var(--space-md); border: var(--size-border) solid {{ bd }}; border-radius: var(--radius-md); background: {{ bg }}; color: {{ fg }}; font: var(--type-body); cursor: pointer"><span style="display: flex; color: {{ iconColor }}"><dc-import name="Icon" icon="calendar-outline" size="sm" hint-size="var(--size-icon-sm),var(--size-icon-sm)"></dc-import></span><span style="flex: 1; text-align: left">{{ value }}</span><span style="font: var(--type-label); color: {{ linkColor }}">Change</span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"value": {"editor": "text", "default": "Today"}, "state": {"editor": "enum", "options": ["default", "pressed", "disabled"], "default": "default"}, "$preview": {"width": 358, "height": 80}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.props.state ?? 'default', off = st === 'disabled';
+return { value: this.props.value ?? 'Today', off,
+  bg: off ? 'var(--disabled)' : st === 'pressed' ? 'var(--surface)' : 'var(--raised)', bd: off ? 'var(--disabled)' : 'var(--border)',
+  fg: off ? 'var(--onDisabled)' : 'var(--text)', iconColor: off ? 'var(--onDisabled)' : 'var(--textMuted)',
+  linkColor: off ? 'var(--onDisabled)' : 'var(--primary)', labelColor: off ? 'var(--onDisabled)' : 'var(--text)' };
+}
+}
+</script>
+</body>
+</html>

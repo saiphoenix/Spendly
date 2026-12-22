@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SummaryCard</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7e194e495888945b51b5d0ae2b013b45">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="box-sizing: border-box; font: var(--type-body); color: var(--text); width: 100%; display: flex; flex-direction: column; gap: var(--space-smd); padding: var(--space-md); border-radius: var(--radius-lg); background: var(--card); color: var(--onCard); box-shadow: var(--shadowSm)">
+<sc-if value="{{ showMonth }}" hint-placeholder-val="{{ true }}"><span style="display: flex; align-items: center; gap: var(--space-sm)"><dc-import name="Icon" icon="wallet-outline" size="sm" hint-size="var(--size-icon-sm),var(--size-icon-sm)"></dc-import>{{ month }}</span></sc-if>
+<span style="font: var(--type-display); font-variant-numeric: var(--digits)">{{ spent }}</span>
+<sc-if value="{{ showBar }}" hint-placeholder-val="{{ true }}"><div role="progressbar" aria-label="Budget spent" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}" style="height: var(--size-progress); border-radius: var(--radius-full); background: var(--cardTrack); overflow: hidden"><div style="height: 100%; width: {{ barW }}; border-radius: var(--radius-full); background: var(--onCard)"></div></div></sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm)">
+<sc-if value="{{ under }}" hint-placeholder-val="{{ true }}"><span style="font: var(--type-title); font-variant-numeric: var(--digits)">{{ left }}</span></sc-if>
+<sc-if value="{{ over }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-smd); border-radius: var(--radius-full); background: var(--dangerSurface); color: var(--danger); font: var(--type-body-strong); font-variant-numeric: var(--digits)"><dc-import name="Icon" icon="warning-outline" size="sm" hint-size="var(--size-icon-sm),var(--size-icon-sm)"></dc-import>{{ left }}</span></sc-if>
+<div style="display: flex"><dc-import name="AppButton" variant="card" label="{{ action }}" href="{{ href }}" state="{{ actionState }}" hint-size="auto,var(--size-touch-min)"></dc-import></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"percent": {"editor": "range", "min": 0, "max": 100, "step": 1, "default": 71}, "over": {"editor": "boolean", "default": false}, "$preview": {"width": 358, "height": 200}}'>
+class Component extends DCLogic {
+renderVals() {
+const p = this.props, shown = p.spent !== undefined, over = !!p.over;
+const raw = p.percent ?? (shown ? undefined : 71), pct = raw === undefined ? 0 : Math.max(0, Math.min(100, Number(raw)));
+const left = shown ? p.left : '₹2,300 left';
+return { showMonth: p.month !== '', month: p.month ?? 'December 2026', spent: p.spent ?? '₹5,700 spent', left, over, under: !!left && !over,
+  showBar: raw !== undefined, pct, barW: (over ? 100 : pct) + '%', action: p.action ?? 'Change budget', href: p.href, actionState: p.actionState ?? 'default' };
+}
+}
+</script>
+</body>
+</html>

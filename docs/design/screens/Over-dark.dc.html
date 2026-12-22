@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Over budget, dark</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7e194e495888945b51b5d0ae2b013b45">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div data-theme="dark" style="position: relative; box-sizing: border-box; width: 390px; height: 844px; display: flex; flex-direction: column; padding-top: var(--space-xxl); background: var(--background); color: var(--text); font: var(--type-body); overflow: hidden">
+<main style="flex: 1 1 0; min-height: 0; overflow-y: auto; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-lg); padding: var(--space-sm) var(--space-md) calc(var(--size-control) + var(--space-xxl))">
+<h1 style="margin: 0; font: var(--type-title)">December 2026</h1>
+<div style="width: 100%"><dc-import name="SummaryCard" month="" spent="₹8,300 spent" left="₹300 over budget" percent="100" over="{{ yes }}" action="Change budget" href="Budget-dark.dc.html" hint-size="100%,var(--size-control)"></dc-import></div>
+<section style="display: flex; flex-direction: column; gap: var(--space-smd)"><h2 style="margin: 0; font: var(--type-title)">By category</h2><div style="width: 100%"><dc-import name="CategoryTotals" layout="bars" items="{{ cats }}" hint-size="100%,var(--size-control)"></dc-import></div></section>
+<section style="display: flex; flex-direction: column; gap: var(--space-smd)"><h2 style="margin: 0; font: var(--type-title)">Expenses</h2><sc-for list="{{ days }}" as="d" hint-placeholder-count="4"><div style="display: flex; flex-direction: column"><h3 style="margin: 0; padding-top: var(--space-sm); font: var(--type-label); color: var(--textMuted)">{{ d.day }}</h3><sc-for list="{{ d.rows }}" as="row" hint-placeholder-count="1"><div style="width: 100%"><dc-import name="ExpenseRow" title="{{ row.title }}" details="{{ row.details }}" amount="{{ row.amount }}" category="{{ row.category }}" hint-size="100%,var(--size-control)"></dc-import></div></sc-for></div></sc-for></section>
+</main>
+<div style="position: absolute; left: 0; right: 0; bottom: var(--space-lg); display: flex; justify-content: center"><dc-import name="AppButton" label="Add expense" icon="add" floating="{{ yes }}" href="AddTyping-dark.dc.html" hint-size="auto,var(--size-control)"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {"cats": [{"category": "rent", "total": "₹3,000"}, {"category": "food", "total": "₹2,600"}, {"category": "travel", "total": "₹950"}, {"category": "fun", "total": "₹901"}, {"category": "study", "total": "₹450"}, {"category": "bills", "total": "₹399"}], "days": [{"day": "Today", "rows": [{"title": "Dinner with friends", "details": "Food", "amount": "₹650", "category": "food"}]}, {"day": "15 Dec", "rows": [{"title": "Concert ticket", "details": "Fun", "amount": "₹600", "category": "fun"}]}, {"day": "13 Dec", "rows": [{"title": "Bus pass", "details": "Travel", "amount": "₹500", "category": "travel"}]}, {"day": "12 Dec", "rows": [{"title": "Textbook", "details": "Study", "amount": "₹450", "category": "study"}]}], "yes": true};
+}
+}
+</script>
+</body>
+</html>

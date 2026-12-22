@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FormSheet</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/7e194e495888945b51b5d0ae2b013b45">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="dialog" aria-label="{{ title }}" style="box-sizing: border-box; font: var(--type-body); color: var(--text); position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-xl) var(--radius-xl) 0 0; background: var(--raised); box-shadow: var(--shadowMd)">
+<div style="display: flex; justify-content: center; padding-top: var(--space-sm)"><span style="width: var(--size-icon-lg); height: var(--space-xs); border-radius: var(--radius-full); background: var(--border)"></span></div>
+<h1 style="margin: 0; padding: var(--space-sm) var(--space-md); font: var(--type-title)">{{ title }}</h1>
+<div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-lg); padding: var(--space-sm) var(--space-md) var(--space-md)">
+<sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><div style="width: 100%"><dc-import name="Banner" tone="error" message="{{ error }}" hint-size="100%,var(--size-control)"></dc-import></div></sc-if>
+<sc-if value="{{ add }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: var(--space-lg)"><div style="width: 100%"><dc-import name="TextField" label="Amount (₹)" icon="cash-outline" value="{{ amount }}" placeholder="0" mode="decimal" display="{{ yes }}" state="{{ amountState }}" error="{{ amountError }}" hint-size="100%,var(--size-control)"></dc-import></div><div style="width: 100%"><dc-import name="CategoryPicker" selected="{{ category }}" error="{{ categoryError }}" hint-size="100%,var(--size-control)"></dc-import></div><div style="width: 100%"><dc-import name="TextField" label="Note (optional)" icon="create-outline" value="{{ note }}" placeholder="What was it for?" hint-size="100%,var(--size-control)"></dc-import></div><div style="width: 100%"><dc-import name="DateField" value="{{ date }}" hint-size="100%,var(--size-control)"></dc-import></div></div></sc-if>
+<sc-if value="{{ budget }}" hint-placeholder-val="{{ false }}"><div style="width: 100%"><dc-import name="TextField" label="Budget for each month (₹)" icon="wallet-outline" value="{{ amount }}" placeholder="0" mode="decimal" display="{{ yes }}" state="{{ amountState }}" error="{{ amountError }}" hint-size="100%,var(--size-control)"></dc-import></div></sc-if>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-sm); padding: var(--space-sm) var(--space-md) {{ barBottom }}; border-top: var(--size-border) solid var(--divider); background: var(--raised)">
+<div style="width: 100%"><dc-import name="AppButton" label="Cancel" variant="secondary" href="{{ cancelHref }}" state="{{ cancelState }}" hint-size="100%,var(--size-control)"></dc-import></div>
+<div style="width: 100%"><dc-import name="AppButton" label="{{ saveLabel }}" icon="checkmark" href="{{ saveHref }}" state="{{ saveState }}" hint-size="100%,var(--size-control)"></dc-import></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"form": {"editor": "enum", "options": ["add", "budget"], "default": "add"}, "saving": {"editor": "boolean", "default": false}, "error": {"editor": "text", "default": ""}, "$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+renderVals() {
+const p = this.props, budget = p.form === 'budget', saving = !!p.saving;
+return { title: p.title ?? (budget ? 'Monthly budget' : 'Add expense'), error: p.error, add: !budget, budget, yes: true,
+  amount: p.amount ?? (budget ? '8000' : '120'), amountState: p.focus === 'amount' ? 'focused' : 'default', amountError: p.amountError,
+  category: p.category ?? 'Food', categoryError: p.categoryError, note: p.note ?? 'Lunch at canteen', date: p.date ?? 'Today',
+  saveLabel: saving ? 'Saving...' : 'Save', saveState: saving ? 'loading' : 'default', cancelState: saving ? 'disabled' : 'default',
+  saveHref: p.saveHref, cancelHref: p.cancelHref, barBottom: p.keypad ? 'var(--space-sm)' : 'var(--space-lg)' };
+}
+}
+</script>
+</body>
+</html>
