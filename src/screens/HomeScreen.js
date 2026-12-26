@@ -81,7 +81,7 @@ export default function HomeScreen({
                 <Heading>Categories</Heading>
                 <CategoryTotals totals={totalsByCategory(monthExpenses)} />
               </View>
-              <Heading>Expenses</Heading>
+              <Heading>My Expenses</Heading>
             </View>
           }
         />
