@@ -4,21 +4,21 @@ import {
   SafeAreaView,
   useSafeAreaInsets,
 } from "react-native-safe-area-context";
-import AppButton from "../components/AppButton";
-import Banner from "../components/Banner";
-import CategoryTotals from "../components/CategoryTotals";
-import ExpenseRow from "../components/ExpenseRow";
-import StateMessage from "../components/StateMessage";
+import AppButton from "../../../shared/components/AppButton";
+import Banner from "../../../shared/components/Banner";
+import StateMessage from "../../../shared/components/StateMessage";
 import SummaryCard from "../components/SummaryCard";
-import { size, space, type, useTheme } from "../theme/theme";
-import { monthTitle, toDateText } from "../utils/dates";
+import { size, space, type, useTheme } from "../../../shared/theme/theme";
+import { monthTitle, toDateText } from "../../../shared/utils/dates";
 import {
   categoryKey,
+  CategoryTotals,
+  ExpenseRow,
   expensesInMonth,
   groupByDay,
   totalsByCategory,
-} from "../utils/expenses";
-import { formatMoney, sumAmounts } from "../utils/money";
+} from "../../expenses";
+import { formatMoney, sumAmounts } from "../../../shared/utils/money";
 
 // This month's spending. The screen only shows what it is given.
 // status: "loading", "error" or "ready"

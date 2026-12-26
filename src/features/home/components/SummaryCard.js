@@ -1,8 +1,8 @@
 import { StyleSheet, Text, View } from "react-native";
-import { radius, size, space, type, useTheme } from "../theme/theme";
-import { formatMoney } from "../utils/money";
-import AppButton from "./AppButton";
-import Icon from "./Icon";
+import { radius, size, space, type, useTheme } from "../../../shared/theme/theme";
+import { formatMoney } from "../../../shared/utils/money";
+import AppButton from "../../../shared/components/AppButton";
+import Icon from "../../../shared/components/Icon";
 
 // The purple card with this month's total and the budget.
 // spent: the month's total, a number in rupees

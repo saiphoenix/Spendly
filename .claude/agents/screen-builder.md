@@ -1,8 +1,8 @@
 ---
 name: screen-builder
-description: Builds one app screen in src/screens from its approved design, using
-  only components that already exist in src/components. Use after the components
-  are in the sandbox. Does not create or change components.
+description: Builds one app screen in src/features/<name>/screens from its approved
+  design, using only components that already exist. Use after the components are in
+  the sandbox. Does not create or change components.
 tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 
@@ -17,6 +17,10 @@ Before you write:
    yourself and do not draw a copy inside the screen.
    Rules:
 
+- The screen goes in src/features/<name>/screens. Export it from that feature's
+  index.js, so code outside the feature can open it.
+- Use only components from the same feature, src/shared/components or, for home,
+  another feature's index.js. Follow the import rules in CLAUDE.md.
 - A screen only arranges components. Gaps come from space in theme.js.
 - Build every state in the product plan: loading, empty, error, ready.
 - The screen gets its data through props. Use src/sandbox/sampleData.js for now.

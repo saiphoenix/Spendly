@@ -33,6 +33,14 @@ Each has a file in `components/` named `<Name>.dc.html`: Icon, AppButton, TextFi
 CategoryPicker, DateField, SummaryCard, CategoryTotals, ExpenseRow, Banner,
 StateMessage, FormSheet.
 
+Where each one lives in the app:
+
+| Folder | Components |
+|---|---|
+| `src/shared/components` | Icon, AppButton, Banner, TextField, DateField, FormSheet |
+| `src/features/expenses/components` | ExpenseRow, CategoryTotals, CategoryPicker |
+| `src/features/home/components` | SummaryCard, StateMessage |
+
 `Kit-light.dc.html` and `Kit-dark.dc.html` show all of them with their states. Their
 pictures are `components-light.png` and `components-dark.png`.
 
@@ -46,4 +54,4 @@ Do not guess these. Stop and ask.
 - Home with expenses but no budget, and Home with a budget but no expenses: not drawn.
 - The `.dc.html` files need `support.js` and a stylesheet that were not in the download,
   so they do not display properly in a browser. Read them as text. The token values
-  are in `src/theme/theme.js`.
+  are in `src/shared/theme/theme.js`.

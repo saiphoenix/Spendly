@@ -22,18 +22,33 @@ Design: "Spendly app design" artifact (20 screens, light and dark, 11 components
 
 - Version 1 is JavaScript, one Home screen, and forms in React Native's Modal.
   Do not add Expo Router or TypeScript yet, even though AGENTS.md mentions them.
-- Folders: src/theme, src/components, src/screens, src/sandbox, src/utils,
-  src/constants.
+- Folders are vertical slices (one folder per feature):
+  - src/features/<name> holds everything for one feature: components, screens,
+    utils, constants. The features are expenses, home and budget (budget comes
+    later).
+  - src/shared holds components, theme and utils that know nothing about one
+    feature.
+  - src/sandbox stays where it is.
+  - To place a file, ask: "Does it know about one feature?" Yes: that feature.
+    No: shared.
+- Import rules:
+  - Each feature has an index.js, its front door. Code outside the feature imports
+    only from that index.js. Files inside the feature never import their own
+    index.js.
+  - shared never imports from features. expenses and budget never import from each
+    other. home may use other features through their index.js.
+  - src/sandbox is the one exception: it may import any file directly.
 - Order of work: tokens, then component, then sandbox, then screen.
 - Every component has an entry in src/sandbox/stories.js showing all its states.
   No entry means the component is not finished.
-- Screens are built only from src/components. If a piece is missing, stop and
-  say so. Never draw a one-off copy inside a screen.
+- Screens are built only from finished components: the same feature's components,
+  src/shared/components or, for home, another feature's index.js. If a piece is
+  missing, stop and say so. Never draw a one-off copy inside a screen.
 - The approved design is in docs/design. Start with its README.md. Pictures show
   how it looks. The .dc.html files show the exact token names and states.
   They are for reading only: never import them or copy their HTML into the app.
 - If a picture and a .dc.html file disagree, stop and ask me.
-- src/theme/theme.js is the only place where colours and sizes are raw values.
+- src/shared/theme/theme.js is the only place where colours and sizes are raw values.
 - One small step at a time. After each step the app must still open.
 
 ## How to explain your work to me

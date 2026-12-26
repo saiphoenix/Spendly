@@ -2,8 +2,8 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
 import { BackHandler, ScrollView, StyleSheet, Text, useColorScheme, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import AppButton from "../components/AppButton";
-import { radius, size, space, ThemeOverride, type, useTheme } from "../theme/theme";
+import AppButton from "../shared/components/AppButton";
+import { radius, size, space, ThemeOverride, type, useTheme } from "../shared/theme/theme";
 import { SCREENS, STORIES } from "./stories";
 
 // Shows every screen and component in every state. It starts in the phone's mode.
