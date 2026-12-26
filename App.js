@@ -1,7 +1,7 @@
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import Sandbox from "./src/sandbox/Sandbox";
-import HomeScreen from "./src/screens/HomeScreen";
+import { HomeScreen } from "./src/features/home";
 
 // true opens the sandbox. false opens the real app.
 const SHOW_SANDBOX = true;

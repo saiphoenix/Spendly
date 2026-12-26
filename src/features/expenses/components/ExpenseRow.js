@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 import { CATEGORIES } from "../constants/categories";
-import { radius, size, space, type, useTheme } from "../theme/theme";
-import Icon from "./Icon";
+import { radius, size, space, type, useTheme } from "../../../shared/theme/theme";
+import Icon from "../../../shared/components/Icon";
 
 // One expense in a list. It only shows the expense, so it cannot be tapped.
 // title: the note, or the category name when there is no note. Cut to one line.

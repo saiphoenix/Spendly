@@ -1,14 +1,14 @@
-import AppButton from "../components/AppButton";
-import Banner from "../components/Banner";
-import CategoryTotals from "../components/CategoryTotals";
-import ExpenseRow from "../components/ExpenseRow";
-import Icon from "../components/Icon";
-import StateMessage from "../components/StateMessage";
-import SummaryCard from "../components/SummaryCard";
-import { CATEGORIES } from "../constants/categories";
-import HomeScreen from "../screens/HomeScreen";
-import { shortDate, toDateText } from "../utils/dates";
-import { formatMoney } from "../utils/money";
+import AppButton from "../shared/components/AppButton";
+import Banner from "../shared/components/Banner";
+import CategoryTotals from "../features/expenses/components/CategoryTotals";
+import ExpenseRow from "../features/expenses/components/ExpenseRow";
+import Icon from "../shared/components/Icon";
+import StateMessage from "../shared/components/StateMessage";
+import SummaryCard from "../features/home/components/SummaryCard";
+import { CATEGORIES } from "../features/expenses/constants/categories";
+import HomeScreen from "../features/home/screens/HomeScreen";
+import { shortDate, toDateText } from "../shared/utils/dates";
+import { formatMoney } from "../shared/utils/money";
 import {
   HOME_EXPENSES,
   HOME_EXPENSES_OVER,

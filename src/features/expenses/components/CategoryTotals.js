@@ -1,8 +1,8 @@
 import { StyleSheet, Text, View } from "react-native";
 import { CATEGORIES } from "../constants/categories";
-import { radius, size, space, type, useTheme } from "../theme/theme";
-import { formatMoney } from "../utils/money";
-import Icon from "./Icon";
+import { radius, size, space, type, useTheme } from "../../../shared/theme/theme";
+import { formatMoney } from "../../../shared/utils/money";
+import Icon from "../../../shared/components/Icon";
 
 // How much went to each category this month, highest first.
 // totals: a list such as [{ category: "food", total: 1200 }], in any order.

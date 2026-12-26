@@ -1,6 +1,6 @@
 import { CATEGORIES } from "../constants/categories";
-import { monthKey, shortDate } from "./dates";
-import { sumAmounts } from "./money";
+import { monthKey, shortDate } from "../../../shared/utils/dates";
+import { sumAmounts } from "../../../shared/utils/money";
 
 // Only the expenses from the same month as today. Dates are text like "2026-12-17".
 export function expensesInMonth(expenses, today) {
