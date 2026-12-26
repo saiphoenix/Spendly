@@ -81,7 +81,7 @@ export default function HomeScreen({
                 <Heading>Categories</Heading>
                 <CategoryTotals totals={totalsByCategory(monthExpenses)} />
               </View>
-              <Heading>Expenses</Heading>
+              <Heading>My Expenses</Heading>
             </View>
           }
         />
@@ -109,7 +109,7 @@ export default function HomeScreen({
         onLayout={(event) => setButtonHeight(event.nativeEvent.layout.height)}
       >
         <AppButton
-          label="Add expense"
+          label="Add More expense"
           icon="add"
           floating
           state={isReady ? "default" : "disabled"}
